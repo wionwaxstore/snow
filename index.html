@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雪の見通しまとめ【WION WAX STORE】</title>
+<meta name="description" content="群馬・長野・新潟・福島・栃木のスキー場エリアごとに、気象庁の予報とアメダス観測値、季節の見通しをまとめたページ。毎朝更新。WION WAX STORE">
+<meta property="og:title" content="雪の見通しまとめ【WION WAX STORE】">
+<meta property="og:description" content="スキー場エリアごとの気象庁予報・アメダス観測値・季節の見通しを毎朝まとめています。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://wionwaxstore.github.io/snow/wion-logo.png">
+<link rel="icon" href="wion-logo.png">
+<link rel="apple-touch-icon" href="wion-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F5FAFD;--card:#ffffff;--ink:#0B2B45;--mute:#4a6578;--line:#d3e4ef;--navy:#0B2B45;--ice:#7FA9C9;--sky:#2E8FD6;--brass:#C9A560;--rain:#2E8FD6;--snow:#0B2B45}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif JP",serif;line-height:1.2;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#A9D8F5 0%,#D6EEFB 40%,#F2F9FD 64%,#ffffff 100%);color:var(--ink);padding:0 0 36px}
+.hero::before{content:"";position:absolute;left:0;right:0;top:0;height:480px;pointer-events:none;background-image:radial-gradient(2.5px 2.5px at 20px 30px,#fff 60%,transparent 62%),radial-gradient(2px 2px at 95px 130px,#fff 60%,transparent 62%),radial-gradient(3px 3px at 165px 60px,rgba(255,255,255,.9) 60%,transparent 62%),radial-gradient(1.8px 1.8px at 230px 180px,#fff 60%,transparent 62%),radial-gradient(2.2px 2.2px at 60px 200px,rgba(255,255,255,.85) 60%,transparent 62%);background-size:260px 230px;animation:fall 16s linear infinite}
+@keyframes fall{to{background-position:40px 230px}}
+.hero>.wrap{position:relative}
+.brand{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;padding:18px 0 0}
+.logo{display:flex;align-items:center;gap:12px;font-family:"Noto Sans JP",system-ui,sans-serif;font-weight:700;font-size:clamp(20px,3vw,26px);line-height:1.1;letter-spacing:.03em;color:var(--navy)}
+.logo img{width:52px;height:52px;border-radius:12px;display:block;box-shadow:0 4px 14px rgba(11,43,69,.25)}
+.brand .r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#stamp{font-size:13px;font-weight:700;color:var(--navy);background:rgba(255,255,255,.78);border:1px solid rgba(11,43,69,.12);border-radius:20px;padding:5px 12px}
+.mast{position:relative;padding:48px 0 170px}
+.kicker{display:flex;align-items:center;gap:12px;font-family:"Noto Serif JP",serif;color:#8a6a2c;font-weight:700;font-size:15px;margin:0 0 14px}
+.kicker::before{content:"";width:30px;height:2px;background:var(--brass)}
+.peaks{position:absolute;left:50%;bottom:0;width:100vw;transform:translateX(-50%);height:200px;pointer-events:none}
+.peaks svg{width:100%;height:100%;display:block}
+.hero h1{font-size:clamp(30px,5.4vw,54px);margin:0 0 16px;line-height:1.18;max-width:20em;position:relative}
+.hero p.lead{max-width:60ch;margin:0;color:#24465e;position:relative}
+.note{font-size:13px;color:#2f4a5e;background:rgba(255,255,255,.7);border-left:3px solid var(--brass);padding:8px 12px;margin:0 0 22px;max-width:70ch;border-radius:0 8px 8px 0}
+.hero .scroll{background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px 10px}
+.grid{display:grid;grid-template-columns:9.5em repeat(6,minmax(64px,1fr));min-width:560px}
+.grid>div{padding:10px 6px;border-bottom:1px solid var(--line);text-align:center}
+.grid .rh{text-align:left;font-size:14px;line-height:1.35}
+.grid .rh b{display:block;font-family:"Noto Serif JP",serif;font-size:16px;color:var(--ink)}
+.grid .rh span{color:var(--mute);font-size:13px}
+.grid .dh{font-size:13px;color:var(--mute)}
+.grid .dh b{display:block;color:var(--ink);font-size:15px}
+.grid .dh.key b{color:#a8833a}
+.cell svg{width:38px;height:30px;display:block;margin:0 auto 2px}
+.cell .p{font-size:15px;font-weight:700;color:var(--ink)}
+.cell .t{font-size:13px;color:var(--mute);white-space:nowrap}
+.cell .t .lo{color:var(--sky);font-weight:700}
+.cell.key{background:rgba(201,165,96,.16)}
+.legend{font-size:13px;color:var(--mute);margin-top:12px}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="logo"><img src="wion-logo.png" alt="WION" width="52" height="52">WION WAX STORE</span><div class="r"><span id="stamp">まとめ作成 2026年12月12日（土）昼</span></div></div>
+    <div class="mast">
+    <p class="kicker">雪の見通しまとめ</p>
+    <h1>14日（月）は全エリアで降水確率70%以上。<br>15〜16日に冷え込み、18日はまた緩む予報</h1>
+    <p class="lead">気象庁の週間予報を、群馬・長野・新潟・福島・栃木のスキー場エリアに当てはめて並べました。降水確率は14日が70〜90%で一番高く、そのあと最低気温が氷点下まで下がる日が続きます。シーズン全体は「暖かめ・日本海側は雪少なめ」の見方が続いています。</p>
+    <div class="peaks" aria-hidden="true"><svg viewBox="0 0 1440 200" preserveAspectRatio="none"><path d="M0 120 L130 66 L230 102 L370 34 L480 92 L610 52 L730 98 L870 24 L1000 88 L1110 56 L1250 100 L1350 64 L1440 90 V200 H0Z" fill="#BFDDF1"/><path d="M370 34 L344 52 L360 50 L372 60 L384 49 L398 52Z M870 24 L842 44 L858 41 L871 52 L884 40 L900 44Z M610 52 L592 64 L604 63 L612 70 L621 62 L632 64Z" fill="#ffffff" opacity=".9"/><path d="M0 150 L170 98 L290 136 L430 82 L570 142 L710 94 L830 136 L990 76 L1130 132 L1270 96 L1440 140 V200 H0Z" fill="#E3F1FA"/><path d="M430 82 L408 97 L421 95 L431 104 L441 95 L455 98Z M990 76 L966 92 L980 90 L991 100 L1002 90 L1016 93Z M170 98 L152 110 L163 108 L171 115 L179 108 L190 110Z" fill="#ffffff"/><path d="M0 178 Q360 138 720 168 T1440 162 V200 H0Z" fill="#ffffff"/></svg></div>
+    </div>
+    <p class="note">このページは気象庁と、気象予報の許可を持つ気象会社が発表した予報をまとめて紹介するものです。WIONが独自に出す予報ではありません。お出かけ前は必ず各公式とスキー場の発表で最新を確認してください。</p>
+    <div class="scroll"><div class="grid" id="grid"></div></div>
+    <p class="legend">数字は降水確率（%）と、代表地点の最低／最高気温（℃）。金の列は今週いちばん降水確率が高い日。代表地点：群馬北部＝みなかみ、長野北部＝長野、長野中部＝松本、新潟＝新潟（県全体の週間予報）、会津＝若松、栃木＝宇都宮（県全体の週間予報）。</p>
+  </div>
+</header>
+
+<style>
+.sec{padding:44px 0 8px}
+.sec h2{font-size:clamp(24px,3.6vw,34px);margin-bottom:8px}
+.sec .sub{color:var(--mute);margin:0 0 20px;max-width:70ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.chips button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chips button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:18px}
+.area{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.area h3{font-size:22px}
+.now{border-top:1px solid var(--line);padding-top:12px}
+.now dt{font-size:13px;color:var(--mute)}
+.now dd{margin:0 0 10px}
+.wk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:6px 0 12px}
+.wk div{text-align:center;font-size:13px;background:var(--bg);border-radius:6px;padding:6px 2px}
+.wk b{display:block;font-size:14px}
+.wk svg{width:30px;height:24px;display:block;margin:2px auto}
+.wk .key{outline:2px solid var(--brass)}
+.bar{position:relative;height:6px;border-radius:3px;background:var(--line);margin:4px 6px 2px}
+.bar i{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--ice)}
+.area .src{font-size:13px;color:var(--mute)}
+.areas.sp{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.area .pf{font-size:13px;color:var(--sky);font-weight:700}
+.obs{background:linear-gradient(180deg,#EAF6FD,#F5FAFD);border-radius:10px;padding:12px;margin:10px 0 12px}
+.obs .lab{font-size:13px;color:var(--mute);margin-bottom:6px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.stats div{background:#fff;border-radius:8px;padding:6px 4px;text-align:center;font-size:13px;color:var(--mute)}
+.stats b{display:block;font-size:22px;color:var(--ink);font-family:"Noto Serif JP",serif;line-height:1.2}
+.stats b.zero{color:var(--sky)}
+.obs .st{font-size:13px;color:var(--mute);margin:6px 0 0}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}
+.links a{font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:8px 12px;min-height:40px;display:inline-flex;align-items:center;color:var(--rain);background:#fff}
+.links a:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+</style>
+<section class="sec" id="areas">
+  <div class="wrap">
+    <h2>エリア別：いまの様子と予報</h2>
+    <p class="sub">エリアごとに、近くの気象庁アメダスの観測値（いま実際にどうか）と、そのエリアが入る気象庁の予報区の予報を並べました。スキー場ピンポイントの予報ではありません。細かい予報は各カードのボタンから、気象庁の市町村ごとの予報や気象会社のスキー場天気で確認してね。</p>
+    <p class="sub">アメダスの観測点はふもとにあることが多く、ゲレンデの上とは積雪も気温も違うことがあります。</p>
+    <div class="chips" id="chips" role="group" aria-label="県で絞り込み"></div>
+    <div class="areas sp" id="list"></div>
+  </div>
+</section>
+
+<style>
+.season{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.season article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.season h3{font-size:19px;margin-bottom:4px}
+.season .who{font-size:13px;color:var(--mute);margin:0 0 10px}
+.season ul{margin:0;padding-left:1.2em}
+.season li{margin-bottom:6px}
+.season a{color:var(--rain);font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.tags span{font-size:13px;padding:2px 10px;border-radius:12px;background:var(--navy);color:#fff}
+.tags span.w{background:var(--brass);color:#0B2B45}
+</style>
+<section class="sec" id="season">
+  <div class="wrap">
+    <h2>シーズンの流れ：暖かめ、日本海側は雪少なめの見方</h2>
+    <p class="sub">1か月〜冬全体の長い予報のまとめです。長い予報ほど外れる幅は大きくなります。</p>
+    <div class="season">
+      <article>
+        <h3>気象庁 1か月予報</h3>
+        <p class="who">12月3日発表（12月5日〜1月4日）。ウェザーニュースの解説記事より</p>
+        <div class="tags"><span class="w">気温 高め</span><span>降水 平年並〜多め</span><span>日本海側の降雪 少なめ</span></div>
+        <ul>
+          <li>冬型の気圧配置が長続きせず、東日本から西は暖かい傾向。12月の初めは特に気温が高いとの見方。</li>
+          <li>北陸や東北の日本海側は、降る量はあっても雪より雨になりやすい見通し。</li>
+        </ul>
+        <a href="https://weathernews.jp/news/202612/030161/">解説記事を読む</a>
+      </article>
+      <article>
+        <h3>ウェザーニュース 冬の降雪傾向</h3>
+        <p class="who">11月26日発表（2026年12月〜2027年3月）</p>
+        <div class="tags"><span class="w">エルニーニョ</span><span>日本海側 少雪</span><span>南岸低気圧に注意</span></div>
+        <ul>
+          <li>強いエルニーニョ現象の影響で暖かい空気が入りやすく、東北から山陰の日本海側は降雪が平年より少ない見通し。</li>
+          <li>一方で南岸低気圧が通りやすく、関東甲信や東北南部で大雪になるリスクも指摘。</li>
+        </ul>
+        <a href="https://weathernews.jp/news/202611/260101/">発表記事を読む</a>
+      </article>
+      <article>
+        <h3>天気図・季節予報の公式ページ</h3>
+        <p class="who">最新はこちらで確認</p>
+        <ul>
+          <li><a href="https://www.jma.go.jp/bosai/weather_map/">気象庁 天気図（実況・予想）</a></li>
+          <li><a href="https://www.data.jma.go.jp/cpd/longfcst/kaisetsu/?term=P1M">気象庁 1か月予報</a></li>
+          <li><a href="https://www.data.jma.go.jp/cpd/longfcst/kaisetsu/?term=P3M">気象庁 3か月予報</a></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.memo{background:linear-gradient(180deg,#E3F2FC,#F5FAFD);color:var(--ink);margin-top:44px;padding:40px 0}
+.memo h2{font-size:clamp(24px,3.6vw,34px);margin-bottom:6px}
+.memo .sub{color:var(--mute);margin:0 0 20px;max-width:70ch}
+.memo ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.memo li{border-top:2px solid var(--brass);padding-top:12px}
+.memo li b{display:block;font-family:"Noto Serif JP",serif;font-size:18px;margin-bottom:4px}
+.memo li p{margin:0;color:#2f4a5e}
+</style>
+<section class="memo" id="memo">
+  <div class="wrap">
+    <h2>滑り手メモ（WIONの読み解き）</h2>
+    <p class="sub">上の予報をもとにした、準備のヒントです。天気そのものの予想ではありません。</p>
+    <ol>
+      <li><b>14日（月）は雨か雪</b><p>どのエリアも降水確率70〜90%で、気象庁の予報は「雨か雪」のところが多いよ。どちらになるかは標高しだいなので、行く予定の人はスキー場の積雪・オープン情報をこまめに見ておこう。</p></li>
+      <li><b>15〜16日は冷え込みの予報</b><p>最低気温の予報はみなかみ−3℃、長野−2℃、若松−1℃。ゲレンデはこれより冷えるのがふつう。冷え込む朝は低温寄りのワックスも候補に。</p></li>
+      <li><b>18日はまた気温が上がる予報</b><p>みなかみの最高11℃、新潟12℃の予報。湿った雪になりやすい暖かい日は、高温寄りのワックスと、滑走面の汚れ落としを意識しておくと安心。</p></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.resorts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.resorts div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.resorts h3{font-size:17px;margin-bottom:6px}
+.resorts h3 span{font-family:"Noto Sans JP",sans-serif;font-size:13px;color:var(--mute);font-weight:400;margin-left:6px}
+.resorts ul{margin:0;padding-left:1.1em}
+.resorts li{margin:4px 0}
+.resorts a{color:var(--rain)}
+</style>
+<section class="sec" id="resorts">
+  <div class="wrap">
+    <h2>エリアのスキー場（公式サイト）</h2>
+    <p class="sub">オープン状況や積雪は、各スキー場の公式発表で確認してね。掲載は各エリアの一部で、順次追加していきます。</p>
+    <div class="resorts">
+      <div><h3>水上<span>群馬</span></h3><ul><li><a href="https://www.norn.co.jp/">ノルンみなかみスキー場</a></li><li><a href="https://www.hodaigi.jp/">群馬みなかみほうだいぎスキー場</a></li></ul></div>
+      <div><h3>片品<span>群馬</span></h3><ul><li><a href="https://www.marunuma.jp">丸沼高原スキー場</a></li><li><a href="https://ozetokura.co.jp/">スノーパーク尾瀬戸倉</a></li><li><a href="https://www.oze-iwakura.co.jp/">ホワイトワールド尾瀬岩鞍</a></li></ul></div>
+      <div><h3>草津<span>群馬</span></h3><ul><li><a href="https://www.932-onsen.com/winter/">草津温泉スキー場</a></li></ul></div>
+      <div><h3>白馬<span>長野</span></h3><ul><li><a href="https://www.happo-one.jp/">白馬八方尾根スキー場</a></li><li><a href="https://iwatake-mountain-resort.com/">白馬岩岳マウンテンリゾート</a></li></ul></div>
+      <div><h3>志賀高原<span>長野</span></h3><ul><li><a href="https://www.shigakogen.gr.jp/">志賀高原（観光協会の公式サイト）</a></li></ul></div>
+      <div><h3>野沢温泉<span>長野</span></h3><ul><li><a href="https://www.nozawaski.com/">野沢温泉スキー場</a></li></ul></div>
+      <div><h3>佐久<span>長野</span></h3><ul><li><a href="https://www.saku-parada.jp/ski/">佐久スキーガーデン「パラダ」</a></li></ul></div>
+      <div><h3>湯沢<span>新潟</span></h3><ul><li><a href="https://gala.co.jp/">GALA湯沢</a></li></ul></div>
+      <div><h3>南魚沼<span>新潟</span></h3><ul><li><a href="https://www.ishiuchi.or.jp/">石打丸山スキー場</a></li><li><a href="https://maiko-resort.com/">舞子スノーリゾート</a></li></ul></div>
+      <div><h3>猪苗代・磐梯<span>福島</span></h3><ul><li><a href="https://www.alts.co.jp/">アルツ磐梯（磐梯町）</a></li></ul></div>
+      <div><h3>裏磐梯<span>福島</span></h3><ul><li><a href="https://grandecoresort.co.jp/">グランデコリゾート</a></li></ul></div>
+      <div><h3>那須塩原<span>栃木</span></h3><ul><li><a href="https://www.hunter.co.jp/">ハンターマウンテン塩原</a></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.foot{padding:32px 0 48px;font-size:14px;color:var(--mute)}
+.foot h2{font-size:20px;color:var(--ink);margin-bottom:8px}
+.foot ul{padding-left:1.2em;margin:0 0 14px}
+.foot a{color:var(--rain)}
+.foot .co{display:flex;align-items:center;gap:10px;margin-top:20px;color:var(--navy);font-weight:700}
+.foot .co img{width:32px;height:32px;border-radius:8px}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <h2>出典と更新について</h2>
+    <ul id="srcs"></ul>
+    <p>気象庁の予報データは各県の発表時刻のものです（表のカード内に記載）。週間予報の信頼度はA（高い）・B（やや高い）・C（やや低い）の3段階で、気象庁が付けているものです。このページは毎朝自動で更新しています。</p>
+    <p class="co"><img src="wion-logo.png" alt="">WION WAX STORE</p>
+  </div>
+</footer>
+
+<script>
+{
+const days=[['12/13','日'],['12/14','月'],['12/15','火'],['12/16','水'],['12/17','木'],['12/18','金']];
+const KEY=1;
+const W={101:'晴れ時々くもり',200:'くもり',201:'くもり時々晴れ',202:'くもり一時雨',203:'くもり時々雨',206:'くもり一時雨か雪',207:'くもり時々雨か雪',211:'くもり後晴れ',260:'くもり一時雪'};
+const A=[
+ {id:'gunma',pref:'群馬',name:'群馬県北部',short:'みなかみ',spots:['水上','片品','嬬恋','草津'],code:'100000',
+  at:'短期・週間とも 12月11日 17時発表（前橋地方気象台）',
+  today:'くもり、夕方から晴れ。昼過ぎまで所により雨か雪（12日 正午の降水確率30%）',
+  w:[200,207,200,201,202,200],p:[40,80,40,30,50,40],r:['','A','B','A','C','C'],
+  t:[[2,9],[1,5],[-2,5],[-3,7],[-1,8],[4,11]]},
+ {id:'nagano',pref:'長野',name:'長野県北部',short:'長野',spots:['白馬','志賀高原','野沢温泉'],code:'200000',
+  at:'短期 12月12日 5時・週間 12月11日 17時発表（長野地方気象台）',
+  today:'くもり、昼過ぎから所により雨か雪（12日 正午の降水確率50%）',
+  w:[200,207,200,201,202,200],p:[40,80,40,30,50,40],r:['','A','B','A','C','C'],
+  t:[[2,10],[1,5],[-1,5],[-2,6],[0,9],[3,11]]},
+ {id:'nagano-c',pref:'長野',name:'長野県中部',short:'松本',spots:['上田','佐久'],code:'200000',
+  at:'短期 12月12日 5時・週間 12月11日 17時発表（長野地方気象台）',
+  today:'晴れ時々くもり、午後から夕方は所により雨か雪（12日 正午の降水確率20%）',
+  w:[200,203,101,200,202,200],p:[40,80,20,40,50,40],r:['','A','A','B','C','C'],
+  t:[[1,10],[2,6],[-1,5],[-2,7],[1,10],[3,12]]},
+ {id:'niigata',pref:'新潟',name:'新潟県 中越・上越',short:'新潟',spots:['湯沢','南魚沼','妙高'],code:'150000',
+  at:'短期・週間とも 12月11日 11時発表（新潟地方気象台）。週間予報は県全体',
+  today:'くもり時々雨（12日 正午の降水確率 中越70%・上越70%）。湯沢の予想は最低6℃・最高8℃',
+  w:[200,207,206,200,202,202],p:[40,70,50,40,60,60],r:['','A','C','B','B','B'],
+  t:[[4,10],[4,8],[3,7],[1,9],[3,11],[6,12]]},
+ {id:'fukushima',pref:'福島',name:'福島県 会津',short:'若松',spots:['猪苗代','裏磐梯'],code:'070000',
+  at:'短期・週間とも 12月12日 11時発表（福島地方気象台）',
+  today:'くもり、夕方にかけて雨（12日 正午の降水確率70%）。13日夜は所により雨',
+  w:[200,260,201,201,202,202],p:[null,80,20,30,60,60],r:['','','A','A','B','B'],
+  t:[[3,9],[2,5],[0,5],[-1,6],[0,6],[2,9]]},
+ {id:'tochigi',pref:'栃木',name:'栃木県北部',short:'宇都宮',spots:['那須塩原'],code:'090000',
+  at:'短期・週間とも 12月12日 11時発表（宇都宮地方気象台）。週間予報は県全体',
+  today:'くもり、夜は晴れ。昼過ぎから夕方は所により雨（12日 正午の降水確率30%）。14日は北部で「くもり時々雨か雪」',
+  w:[200,203,101,201,202,201],p:[null,90,20,30,60,30],r:['','','A','A','B','B'],
+  t:[[2,11],[4,8],[1,9],[0,10],[2,9],[4,14]]}
+];
+const OBS_AT='12月12日 12時';
+const SKI={'群馬':'https://tenki.jp/season/ski/3/13/','長野':'https://tenki.jp/season/ski/3/23/','新潟':'https://tenki.jp/season/ski/4/18/','福島':'https://tenki.jp/season/ski/2/10/'};
+const SP=[
+ {n:'水上',pref:'群馬',muni:'みなかみ町',mc:'1044900',obs:[{st:'みなかみ',alt:524,t:9.7,s:0,p:0.0},{st:'藤原',alt:700,t:9.5,s:0,p:0.0}]},
+ {n:'片品',pref:'群馬',muni:'片品村',mc:'1044300',obs:[{st:'沼田',alt:390,t:9.9,s:null,p:0.0},{st:'片品',alt:861,t:null,s:null,p:0.0}],note:'片品の観測点は降水量だけなので、気温は沼田を参考にしています。沼田は片品より標高がかなり低いので、実際の片品はもっと寒いことが多いです。近くに積雪を測る観測点はありません。'},
+ {n:'嬬恋',pref:'群馬',muni:'嬬恋村',mc:'1042500',obs:[{st:'田代',alt:1230,t:7.8,s:null,p:0.0}],note:'田代の観測点に積雪計はありません。積雪は近くの草津を参考に。'},
+ {n:'草津',pref:'群馬',muni:'草津町',mc:'1042600',obs:[{st:'草津',alt:1223,t:6.8,s:0,p:0.0}]},
+ {n:'白馬',pref:'長野',muni:'白馬村',mc:'2048500',obs:[{st:'白馬',alt:703,t:10.2,s:0,p:0.0}]},
+ {n:'志賀高原',pref:'長野',muni:'山ノ内町',mc:'2056100',obs:[{st:'野沢温泉',alt:576,t:7.1,s:0,p:1.0}],note:'志賀高原の近くに積雪を測る観測点がないため、野沢温泉の値を参考に載せています。'},
+ {n:'野沢温泉',pref:'長野',muni:'野沢温泉村',mc:'2056300',obs:[{st:'野沢温泉',alt:576,t:7.1,s:0,p:1.0}]},
+ {n:'上田（菅平）',pref:'長野',z:'nagano-c',muni:'上田市',mc:'2020300',obs:[{st:'菅平',alt:1253,t:7.7,s:0,p:1.0},{st:'上田',alt:502,t:10.5,s:null,p:0.0}],note:'上田の観測点に積雪計はありません。'},
+ {n:'佐久',pref:'長野',z:'nagano-c',muni:'佐久市',mc:'2021700',obs:[{st:'佐久',alt:683,t:12.4,s:null,p:0.0},{st:'軽井沢',alt:999,t:10.8,s:0,p:0.0}],note:'佐久の観測点に積雪計はないので、積雪は近くの軽井沢を参考に。'},
+ {n:'湯沢',pref:'新潟',muni:'湯沢町',mc:'1546100',obs:[{st:'湯沢',alt:340,t:9.8,s:0,p:2.0}]},
+ {n:'南魚沼',pref:'新潟',muni:'南魚沼市',mc:'1522600',obs:[{st:'湯沢',alt:340,t:9.8,s:0,p:2.0}],note:'南魚沼市内の観測点は降水量だけなので、となりの湯沢の値を参考に載せています。'},
+ {n:'妙高',pref:'新潟',muni:'妙高市',mc:'1521700',obs:[{st:'関山',alt:350,t:11.0,s:0,p:2.5}]},
+ {n:'猪苗代',pref:'福島',muni:'猪苗代町',mc:'0740800',obs:[{st:'猪苗代',alt:519,t:6.4,s:0,p:2.5}]},
+ {n:'裏磐梯',pref:'福島',muni:'北塩原村',mc:'0740200',obs:[{st:'桧原',alt:824,t:4.1,s:null,p:1.0}],note:'桧原の観測点に積雪計はありません。積雪は猪苗代を参考に。'},
+ {n:'那須塩原',pref:'栃木',muni:'那須塩原市',mc:'0921300',obs:[{st:'那須高原',alt:749,t:5.3,s:0,p:0.0},{st:'黒磯',alt:343,t:7.7,s:null,p:0.0}],note:'那須高原の観測点はとなりの那須町にあります。黒磯に積雪計はありません。'},
+];
+const sun='<circle cx="13" cy="11" r="6" fill="#C9A560"/>';
+const cloud=(x,y,c)=>`<path d="M${x} ${y}h18a6 6 0 0 0-1-12 8 8 0 0 0-15 2 5 5 0 0 0-2 10z" fill="${c}"/>`;
+function icon(code){
+ const cc='#7FA9C9';
+ if(code===101) return '<svg viewBox="0 0 40 30" aria-hidden="true">'+'<circle cx="16" cy="14" r="8" fill="#C9A560"/>'+cloud(18,24,cc)+'</svg>';
+ let g='';
+ if([201,211].includes(code)) g+=sun;
+ g+=cloud(9,20,cc);
+ const rain='<path d="M14 23l-2 5M22 23l-2 5" stroke="var(--rain)" stroke-width="2" stroke-linecap="round"/>';
+ const snow='<g stroke="var(--snow)" stroke-width="1.6" stroke-linecap="round"><path d="M28 22v7M24.6 23.8l6.8 3.4M31.4 23.8l-6.8 3.4"/></g>';
+ if([202,203].includes(code)) g+=rain;
+ if([206,207].includes(code)) g+=rain+snow;
+ if(code===260) g+=snow.replace('M28','M18').replace('M24.6','M14.6').replace('M31.4','M21.4');
+ return '<svg viewBox="0 0 40 30" aria-hidden="true">'+g+'</svg>';
+}
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const grid=document.getElementById('grid');
+grid.innerHTML='<div></div>'+days.map((d,i)=>`<div class="dh${i===KEY?' key':''}"><b>${d[0]}</b>${d[1]}</div>`).join('')+
+ A.map(a=>`<div class="rh"><b>${esc(a.name)}</b><span>${esc(a.spots.join('・'))}</span></div>`+
+  a.w.map((c,i)=>`<div class="cell${i===KEY?' key':''}" title="${esc(W[c]||'')}">${icon(c)}<div class="p">${a.p[i]==null?'—':a.p[i]+'%'}</div><div class="t"><span class="lo">${a.t[i][0]}</span> / ${a.t[i][1]}</div></div>`).join('')).join('');
+
+const lo=-6,hi=14,pct=x=>((x-lo)/(hi-lo)*100).toFixed(1);
+const list=document.getElementById('list');
+const v=(x,u)=>x==null?'<b>—</b>':`<b class="${x===0?'zero':''}">${esc(x)}</b>${u}`;
+function render(f){
+ list.innerHTML=SP.filter(s=>f==='all'||s.pref===f).map(s=>{
+  const a=s.z?A.find(z=>z.id===s.z):A.find(z=>z.pref===s.pref),o=s.obs[0];
+  return `
+ <article class="area" id="spot-${esc(s.mc)}">
+  <p class="pf">${esc(s.pref)}・${esc(s.muni)}</p>
+  <h3>${esc(s.n)}</h3>
+  <div class="obs">
+   <div class="lab">いまの様子（気象庁アメダス ${esc(OBS_AT)}）</div>
+   <div class="stats"><div>${v(o.t,'℃')}気温</div><div>${v(o.s,'cm')}積雪</div><div>${v(o.p,'mm')}24時間の降水</div></div>
+   <p class="st">観測点：${s.obs.map(x=>`${esc(x.st)}（標高${esc(x.alt)}m${x===o?'':[x.t==null?'':`気温${esc(x.t)}℃`,x.s==null?'':`積雪${esc(x.s)}cm`,x.p==null?'':`24時間の降水${esc(x.p)}mm`].filter(Boolean).map(t=>'、'+t).join('')}）`).join('／')}${s.note?'。'+esc(s.note):''}</p>
+  </div>
+  <dl class="now"><dt>きょうの予報（気象庁・${esc(a.name)}）</dt><dd>${esc(a.today)}</dd><dt>週間予報（降水確率・最低／最高℃は${esc(a.short)}・信頼度）</dt></dl>
+  <div class="wk">${a.w.map((c,i)=>`<div class="${i===KEY?'key':''}" title="${esc(W[c]||'')}"><b>${days[i][0].slice(3)}${days[i][1]}</b>${icon(c)}${a.p[i]==null?'—':a.p[i]+'%'}<div class="bar"><i style="left:${pct(a.t[i][0])}%;right:${(100-pct(a.t[i][1])).toFixed(1)}%"></i></div>${a.t[i][0]}/${a.t[i][1]}<br>${a.r[i]||'&nbsp;'}</div>`).join('')}</div>
+  <div class="links"><a href="https://www.jma.go.jp/bosai/forecast/#area_type=class20s&area_code=${esc(s.mc)}">気象庁 ${esc(s.muni)}の予報</a>${SKI[s.pref]?`<a href="${SKI[s.pref]}">tenki.jp ${esc(s.pref)}のスキー場天気</a>`:''}<a href="https://weathernews.jp/ski/">ウェザーニュース スキー場</a></div>
+  <p class="src">${esc(a.at)}</p>
+ </article>`}).join('');
+}
+const prefs=['all','群馬','長野','新潟','福島','栃木'];
+const chips=document.getElementById('chips');
+chips.innerHTML=prefs.map(p=>`<button type="button" data-p="${p}" aria-pressed="${p==='all'}">${p==='all'?'すべて':p}</button>`).join('');
+let cur='all';
+try{const s=localStorage.getItem('wion-snow-pref');if(prefs.includes(s))cur=s}catch(e){}
+function pick(p){cur=p;for(const b of chips.children)b.setAttribute('aria-pressed',b.dataset.p===p);render(p);try{localStorage.setItem('wion-snow-pref',p)}catch(e){}}
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.p)});
+pick(cur);
+
+const S=[
+ ['気象庁 天気予報（群馬・長野・新潟・福島・栃木の府県天気予報と週間天気予報）','https://www.jma.go.jp/bosai/forecast/'],
+ ['ウェザーニュース「気象庁1か月予報 12月とは思えぬ暖かさ 季節外れの雨に注意」（2026年12月3日）','https://weathernews.jp/news/202612/030161/'],
+ ['ウェザーニュース「この冬は暖冬で少雪傾向も、関東甲信や東北南部は大雪リスクあり」（2026年11月26日）','https://weathernews.jp/news/202611/260101/'],
+ ['気象庁 天気図','https://www.jma.go.jp/bosai/weather_map/'],
+ ['気象庁 アメダス（観測値）','https://www.jma.go.jp/bosai/amedas/']
+];
+document.getElementById('srcs').innerHTML=S.map(s=>`<li><a href="${esc(s[1])}">${esc(s[0])}</a></li>`).join('');
+}
+</script>
+</body>
+</html>
