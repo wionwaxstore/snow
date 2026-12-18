@@ -5,6 +5,7 @@ name: 雪の見通しまとめ 毎朝更新
 on:
   schedule:
     - cron: '17 20 * * *'   # 毎朝 5:17（日本時間）
+    - cron: '47 21 * * *'   # 予備：毎朝 6:47（日本時間）。1回目が失敗・遅延しても、ここでもう一度取り直す
   workflow_dispatch:
 
 permissions:

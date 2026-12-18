@@ -232,15 +232,19 @@ if (typeof process !== 'undefined' && String(process.argv?.[1] || '').endsWith('
   const { readFile, writeFile } = await import('node:fs/promises');
   const file = new URL('../index.html', import.meta.url);
   const get = async (url) => {
-    for (let i = 0; i < 3; i++) {
+    // 気象庁のサーバーは発表の前後などに一時的に 404 やエラーを返すことがあるので、
+    // 404 も含めて、間を空けながら最大6回（約2分半）やり直す。
+    let last = '';
+    for (let i = 0; i < 6; i++) {
       try {
         const r = await fetch(url, { headers: { 'User-Agent': 'wion-snow-updater' } });
         if (r.ok) return r;
-        if (r.status === 404) throw new Error(`404 ${url}`);
-      } catch (e) { if (String(e).includes('404')) throw e; }
-      await new Promise((res) => setTimeout(res, 3000));
+        last = `HTTP ${r.status}`;
+      } catch (e) { last = String(e); }
+      console.log(`再試行 ${i + 1}/6（${last}）: ${url}`);
+      if (i < 5) await new Promise((res) => setTimeout(res, 10000 + i * 10000));
     }
-    throw new Error(`取得できませんでした: ${url}`);
+    throw new Error(`取得できませんでした（${last}）: ${url}`);
   };
   const html = await readFile(file, 'utf8');
   const out = await update(html, async (u) => (await get(u)).json(), async (u) => (await get(u)).text());
