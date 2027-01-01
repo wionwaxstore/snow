@@ -106,6 +106,12 @@ a{color:inherit}
 .stats b{display:block;font-size:22px;color:var(--ink);font-family:"Noto Serif JP",serif;line-height:1.2}
 .stats b.zero{color:var(--sky)}
 .obs .st{font-size:13px;color:var(--mute);margin:6px 0 0}
+.hist{margin:8px 0 0}
+.hist .lab{margin:0 0 4px}
+.hist ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.hist li{background:#fff;border-radius:8px;padding:6px 4px;text-align:center;font-size:13px;color:var(--mute)}
+.hist li b{display:block;font-size:18px;color:var(--ink);font-family:"Noto Serif JP",serif;line-height:1.2}
+.hist li:last-child b{color:var(--sky)}
 .links{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}
 .links a{font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:8px 12px;min-height:40px;display:inline-flex;align-items:center;color:var(--rain);background:#fff}
 .links a:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
@@ -298,7 +304,7 @@ const list=document.getElementById('list');
 const v=(x,u)=>x==null?'<b>—</b>':`<b class="${x===0?'zero':''}">${esc(x)}</b>${u}`;
 function render(f){
  list.innerHTML=SP.filter(s=>f==='all'||s.pref===f).map(s=>{
-  const a=s.z?A.find(z=>z.id===s.z):A.find(z=>z.pref===s.pref),o=s.obs[0];
+  const a=s.z?A.find(z=>z.id===s.z):A.find(z=>z.pref===s.pref),o=s.obs[0],sn=s.obs.find(x=>x.s!=null),cm=x=>x==null?'—':esc(x)+'cm';
   return `
  <article class="area" id="spot-${esc(s.mc)}">
   <p class="pf">${esc(s.pref)}・${esc(s.muni)}</p>
@@ -306,6 +312,7 @@ function render(f){
   <div class="obs">
    <div class="lab">いまの様子（気象庁アメダス ${esc(OBS_AT)}）</div>
    <div class="stats"><div>${v(o.t,'℃')}気温</div><div>${v(o.s,'cm')}積雪</div><div>${v(o.p,'mm')}24時間の降水</div></div>
+   ${sn?`<div class="hist"><div class="lab">積雪の移り変わり（${esc(sn.st)}・毎日同じ時刻）</div><ol><li><b>${cm(sn.s2)}</b>前々日</li><li><b>${cm(sn.s1)}</b>前日</li><li><b>${cm(sn.s)}</b>いま</li></ol></div>`:''}
    <p class="st">観測点：${s.obs.map(x=>`${esc(x.st)}（標高${esc(x.alt)}m${x===o?'':[x.t==null?'':`気温${esc(x.t)}℃`,x.s==null?'':`積雪${esc(x.s)}cm`,x.p==null?'':`24時間の降水${esc(x.p)}mm`].filter(Boolean).map(t=>'、'+t).join('')}）`).join('／')}${s.note?'。'+esc(s.note):''}</p>
   </div>
   <dl class="now"><dt>きょう・あすの予報（気象庁・${esc(a.name)}）</dt><dd>${esc(a.today)}</dd><dt>週間予報（降水確率・最低／最高℃は${esc(a.short)}・信頼度）</dt></dl>

@@ -133,7 +133,14 @@ async function getAmedas(getJson, getText) {
     const key = `${d.getUTCFullYear()}${p(d.getUTCMonth() + 1)}${p(d.getUTCDate())}${p(d.getUTCHours())}0000`;
     try {
       const map = await getJson(`${JMA}/amedas/data/map/${key}.json`);
-      return { at: `${d.getUTCMonth() + 1}月${d.getUTCDate()}日 ${d.getUTCHours()}時`, map };
+      // 同じ時刻の前日・前々日の観測値（積雪の変化を見るため）。取れなければ null
+      const prev = [];
+      for (const h of [24, 48]) {
+        const q = new Date(d.getTime() - h * 3600e3);
+        const k = `${q.getUTCFullYear()}${p(q.getUTCMonth() + 1)}${p(q.getUTCDate())}${p(q.getUTCHours())}0000`;
+        try { prev.push(await getJson(`${JMA}/amedas/data/map/${k}.json`)); } catch (e) { prev.push(null); }
+      }
+      return { at: `${d.getUTCMonth() + 1}月${d.getUTCDate()}日 ${d.getUTCHours()}時`, map, prev };
     } catch (e) { /* 1時間前を試す */ }
   }
   return null;
@@ -172,12 +179,17 @@ export async function update(html, getJson, getText, now = new Date()) {
   let snowMax = null;
   if (am) {
     obsAt = am.at;
-    html = html.replace(/\{st:'([^']+)',alt:(\d+),t:([^,]+),s:([^,]+),p:([^}]+)\}/g, (m, st, alt, t0, s0, p0) => {
-      const r = am.map[STATIONS[st]];
+    html = html.replace(/\{st:'([^']+)',alt:(\d+),t:([^,]+),s:([^,]+),p:([^,}]+)(?:,s1:([^,]+),s2:([^}]+))?\}/g, (m, st, alt, t0, s0, p0, a0, b0) => {
+      const id = STATIONS[st];
+      const r = am.map[id];
       if (!r) return m; // 取れなかった観測点は前の値のまま
       const v = (k, old) => (Array.isArray(r[k]) && r[k][0] != null ? String(r[k][0]) : old);
       const t = v('temp', t0), s = v('snow', s0), p = v('precipitation24h', p0);
-      return `{st:'${st}',alt:${alt},t:${t},s:${s},p:${p}}`;
+      // 前日・前々日の積雪（取れなかったら null。積雪計のない観測点も null）
+      const pv = (mp) => { const x = mp?.[id]?.snow; return Array.isArray(x) && x[0] != null ? String(x[0]) : 'null'; };
+      const s1 = s === 'null' ? 'null' : pv(am.prev?.[0]);
+      const s2 = s === 'null' ? 'null' : pv(am.prev?.[1]);
+      return `{st:'${st}',alt:${alt},t:${t},s:${s},p:${p},s1:${s1},s2:${s2}}`;
     });
     for (const [st, id] of Object.entries(STATIONS)) {
       const s = am.map[id]?.snow?.[0];
